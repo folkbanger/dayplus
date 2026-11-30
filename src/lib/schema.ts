@@ -1,11 +1,12 @@
 // Structured data (JSON-LD). Only true facts: no ratings, no reviews, no prices (they differ per country).
 import { APP_STORE_URL, SITE_URL, SUPPORT_EMAIL, LEGAL_NAME } from '../config';
+import { publishAt } from './posts';
 
 const abs = (p: string) => new URL(p, SITE_URL).href;
 const ORG_ID = abs('/#organization');
 
-/** An article's day as a full timestamp: 10:00 UTC, when the daily rebuild publishes it. */
-export const isoTime = (d: Date) => `${d.toISOString().slice(0, 10)}T10:00:00Z`;
+/** An article's day as a full timestamp: 8:00 a.m. US Eastern, when it goes live. */
+export const isoTime = (d: Date) => publishAt(d).toISOString().replace('.000Z', 'Z');
 
 export const organization = () => ({
   '@context': 'https://schema.org',

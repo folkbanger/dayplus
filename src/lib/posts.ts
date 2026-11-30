@@ -4,14 +4,24 @@ import { topicSlug } from './topics';
 
 export type Entry = CollectionEntry<'blog'>;
 
-/** Today's date in US Eastern time, as YYYY-MM-DD. The daily rebuild runs early morning Eastern. */
-export const todayET = () =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-
 /** The article's own calendar day (frontmatter dates are read as UTC midnight). */
 export const dayOf = (d: Date) => d.toISOString().slice(0, 10);
 
-export const isScheduled = (e: Entry) => dayOf(e.data.date) > todayET();
+/** Articles go live at 8:00 a.m. New York time on their date (Thony, 2026-11-30). */
+export const PUBLISH_HOUR_ET = 8;
+
+/** The exact moment an article goes live: 8:00 a.m. US Eastern on its day (summer time handled). */
+export function publishAt(d: Date): Date {
+  const [y, m, day] = dayOf(d).split('-').map(Number);
+  const noon = new Date(Date.UTC(y, m - 1, day, 12));
+  const off = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' })
+    .formatToParts(noon)
+    .find((p) => p.type === 'timeZoneName')!.value; // "GMT-5" or "GMT-4"
+  const hours = Number(off.replace('GMT', '') || 0);
+  return new Date(Date.UTC(y, m - 1, day, PUBLISH_HOUR_ET - hours));
+}
+
+export const isScheduled = (e: Entry) => publishAt(e.data.date).getTime() > Date.now();
 
 /**
  * Published articles, newest first. Drafts and future-dated articles are left out of the

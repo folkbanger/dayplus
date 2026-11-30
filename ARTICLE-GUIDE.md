@@ -9,7 +9,7 @@ Satu artikel = satu file di folder `src/content/blog/`. Isi artikel dalam bahasa
 2. **Isi bagian atas file (di antara dua garis `---`):**
    - `title`: judul, sebaiknya berupa pertanyaan yang biasa diketik orang di Google.
    - `description`: satu kalimat (20–170 huruf) tentang apa yang akan dipelajari pembaca.
-   - `date`: tanggal artikel muncul, contoh `2026-12-01`. Artikel bertanggal hari ini atau sebelumnya langsung tampil. Artikel bertanggal nanti disembunyikan dulu, lalu muncul sendiri pagi hari pada tanggal itu (sekitar jam 5 pagi waktu New York, kira-kira jam 17.00 WIB).
+   - `date`: tanggal artikel muncul, contoh `2026-12-01`. Artikel tayang jam **8.00 pagi waktu New York** pada tanggal itu (sekitar 20.00 WIB saat musim dingin Amerika, November–Maret; sekitar 19.00 WIB saat musim panas). Sebelum jam itu artikel disembunyikan, lalu muncul sendiri lewat rebuild otomatis (bisa terlambat beberapa menit).
    - `topic`: pilih satu dari `Science`, `Books`, `Habits`, `Routines`, `Focus`, `Sleep`, `Motivation`. Gambar sampul dibuat otomatis dari topik ini.
    - `sources`: daftar sumber, satu per baris (lihat aturan di bawah).
    - `updated`: hanya diisi kalau kamu mengubah artikel lama.
@@ -25,6 +25,17 @@ Satu artikel = satu file di folder `src/content/blog/`. Isi artikel dalam bahasa
 6. **Tayangkan.** Bilang ke Claude Code: **"publish"**. Itu artinya izin untuk push file artikel itu saja. Kalau ada file lain yang ikut berubah, Claude Code akan menunjukkan daftarnya dan bertanya dulu.
 
 Tips: kamu bisa menulis beberapa artikel sekaligus untuk seminggu, masing-masing dengan tanggal berbeda, lalu publish semuanya. Setiap pagi satu artikel muncul sendiri.
+
+## Gaya penulisan (supaya tidak membosankan)
+
+- **Judul = hook, tapi jujur.** Pakai salah satu: kejutan ("The 21-day habit rule came from a plastic surgeon"), angka spesifik, kalimat yang langsung menyapa "you", atau pertanyaan yang memang dijawab di artikel. Judul tidak boleh menjanjikan sesuatu yang tidak ada di isinya.
+- **Buka dengan taruhan (stakes), bukan definisi.** Kalimat pertama menggambarkan situasi pembaca: "You're three weeks in and it still feels like work."
+- **Alur cerita 4 langkah** (lihat `Smidge-reference/marketing/storytelling.md`): taruhan → pertanyaan besar → kejutan yang benar → pertanyaan berikutnya. Sambung bagian dengan "but" atau "so", bukan "and then".
+- **Judul bagian yang menggoda**, misalnya "The part nobody mentions", bukan sekadar "Results".
+- **Paragraf pendek** (1–3 kalimat), kalimat sederhana, satu ide per paragraf. Pakai daftar dan kotak `Stats` untuk angka.
+- **Contoh konkret** dari hidup sehari-hari di setiap bagian (kopi pagi, minggu ujian, scrolling sebelum tidur).
+- **Satu kejutan per bagian**: fakta dari studi yang membuat pembaca berpikir "oh, ternyata begitu".
+- **Tutup dengan langkah yang bisa langsung dicoba hari ini**, bukan ringkasan ulang.
 
 ## Aturan isi (wajib)
 
