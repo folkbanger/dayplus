@@ -64,9 +64,9 @@ const flag = d.draft ? 'Draft' : isScheduled(post) ? 'Scheduled' : '';
   <Cover topic={d.topic} />
 
   {toc.length > 1 && (
-    <nav class="toc open" id="toc" aria-label="In this article"><button type="button" aria-expanded="true" aria-controls="toc-list">In this article<i aria-hidden="true"></i></button><div class="ol"><ol id="toc-list">
+    <div class="toc-col"><nav class="toc open" id="toc" aria-label="In this article"><button type="button" aria-expanded="true" aria-controls="toc-list">In this article<i aria-hidden="true"></i></button><div class="ol"><ol id="toc-list">
       {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-    </ol></div></nav>
+    </ol></div></nav></div>
   )}
 
   <article class="body">
