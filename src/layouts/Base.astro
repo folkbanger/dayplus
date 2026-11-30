@@ -36,6 +36,7 @@ const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{!noindex && <meta name="robots" content="max-image-preview:large" />}
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeLight} />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090A" />

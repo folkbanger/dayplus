@@ -1,0 +1,16 @@
+---
+// Two side-by-side cards: what people believe vs what the research found.
+// <Versus a={{ tag: 'The myth', value: '21 days', note: 'From a 1960 self-help book' }}
+//         b={{ tag: 'The study', value: '66 days', note: 'Average, 96 people' }} cite={2} />
+import Cite from './Cite.astro';
+
+interface Side { tag: string; value: string; note: string }
+interface Props { a: Side; b: Side; cite?: number }
+const { a, b, cite } = Astro.props;
+---
+<figure class="fig vs">
+  <div class="vs-grid">
+    <div class="vs-a"><span class="vs-tag">{a.tag}</span><b>{a.value}</b><span class="vs-note">{a.note}</span></div>
+    <div class="vs-b"><span class="vs-tag">{b.tag}</span><b>{b.value}</b><span class="vs-note">{b.note}{cite && <Cite n={cite} />}</span></div>
+  </div>
+</figure>

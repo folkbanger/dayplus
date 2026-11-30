@@ -152,6 +152,57 @@ html:not(.js) .by .sh{display:none}
 .stat b{display:block;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.02em}
 .stat span{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--fg2)}
 .body .promo{margin-top:32px}
+/* Figures: Range (number line) and Versus (myth vs study) */
+.fig{margin-top:24px;padding:24px 16px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.fig figcaption{margin-top:16px;font-size:13px;line-height:18px;color:var(--fg2)}
+.rg-plot{position:relative;height:136px;margin:0 8px}
+.rg-plot.nobot{height:92px}
+.rg-track{position:absolute;left:0;right:0;top:72px;height:4px;border-radius:2px;background:var(--line)}
+.rg-span{position:absolute;top:0;bottom:0;border-radius:2px;background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.rg-m{position:absolute;left:var(--x);top:0;bottom:0;width:0}
+.rg-m i{position:absolute;left:-6px;top:68px;width:12px;height:12px;border-radius:50%;background:var(--fg2);box-shadow:0 0 0 3px var(--card)}
+.rg-m.main i{left:-8px;top:66px;width:16px;height:16px;background:var(--acc)}
+.rg-m.myth i{background:var(--card);box-shadow:inset 0 0 0 2px var(--fg2),0 0 0 3px var(--card)}
+.rg-m:before{content:"";position:absolute;left:-.5px;width:1px;background:var(--line)}
+.rg-m.top:before{top:28px;height:40px}.rg-m.bot:before{top:80px;height:22px}
+.rg-m span{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:12px;line-height:15px;color:var(--fg2)}
+.rg-m.top span{bottom:124px}.rg-m.bot span{top:104px}
+.rg-m.l span{transform:translateX(-12px);text-align:left}.rg-m.r span{transform:translateX(calc(-100% + 12px));text-align:right}
+.rg-m b{font-size:17px;font-weight:600;color:var(--fg)}
+.rg-m.main b{font-size:22px;color:var(--acc-text)}
+.rg-m.myth span{text-decoration:line-through;text-decoration-color:var(--fg2)}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs-grid>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:12px}
+.vs-a{background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.vs-b{background:var(--accbg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent)}
+.vs-tag{font-size:12px;line-height:16px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--fg2)}
+.vs-b .vs-tag{color:var(--acc-text)}
+.vs-grid b{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.02em}
+.vs-a b{color:var(--fg2);text-decoration:line-through;text-decoration-thickness:2px}
+.vs-note{font-size:13px;line-height:18px;color:var(--fg2)}
+.fig.vs{padding:8px}
+.bars{display:grid;gap:16px}
+.bar-top{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:20px;color:var(--fg2)}
+.bar-top b{font-size:17px;font-weight:600;color:var(--fg)}
+.bar.main .bar-top b{color:var(--acc-text)}
+.bar-track{margin-top:8px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:5px;background:var(--fg2)}
+.bar.main .bar-track i{background:var(--acc)}
+.bars figcaption{margin-top:0}
+.cards-h{margin:0 0 12px!important;font-size:12px;line-height:16px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--acc-text)}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cards-grid>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:12px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.cards-grid b{font-size:16px;line-height:20px;font-weight:600}
+.cards-grid span{font-size:13px;line-height:18px;color:var(--fg2)}
+.cards-grid .cards-n{font-size:12px;font-weight:600;color:var(--acc-text)}
+@media (max-width:420px){.cards-grid{grid-template-columns:1fr}}
+.body .ift ul{display:grid;gap:8px;margin:0;padding:0}
+.body .ift li{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;padding:12px 16px!important;border-radius:12px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:22px}
+.body .ift li:before{display:none}
+.ift-k{font-size:12px;line-height:22px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--fg2)}
+.ift-k.then{color:var(--acc-text)}
+
+
 .src{margin-top:12px;font-size:14px;line-height:20px;color:var(--fg2);list-style:none;counter-reset:s;display:grid;gap:12px}
 .src li{counter-increment:s;padding-left:24px;position:relative;overflow-wrap:anywhere}
 .src li:before{content:counter(s);position:absolute;left:0;top:0;font-weight:600;color:var(--acc-text)}

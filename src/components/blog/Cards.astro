@@ -1,0 +1,14 @@
+---
+// A grid of small cards: a title and one line each.
+// <Cards title="The four laws" items={[['Make it obvious', 'Put the cue where you see it.'], …]} cite={1} />
+import Cite from './Cite.astro';
+
+interface Props { items: [string, string][]; title?: string; cite?: number }
+const { items, title, cite } = Astro.props;
+---
+<figure class="fig cards">
+  {title && <figcaption class="cards-h">{title}{cite && <Cite n={cite} />}</figcaption>}
+  <div class="cards-grid">
+    {items.map(([t, x], i) => <div><span class="cards-n">{i + 1}</span><b>{t}</b><span>{x}</span></div>)}
+  </div>
+</figure>

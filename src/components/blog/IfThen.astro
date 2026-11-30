@@ -1,0 +1,12 @@
+---
+// If-then plans as cards people can copy or screenshot.
+// <IfThen items={[['I finish my morning coffee', 'I plan my day for 5 minutes'], …]} />
+interface Props { items: [string, string][]; title?: string }
+const { items, title = 'Copy an if-then plan' } = Astro.props;
+---
+<figure class="fig ift">
+  <figcaption class="cards-h">{title}</figcaption>
+  <ul>
+    {items.map(([c, a]) => <li><span class="ift-k">If</span><span class="ift-t">{c},</span><span class="ift-k then">then</span><span class="ift-t">{a}.</span></li>)}
+  </ul>
+</figure>

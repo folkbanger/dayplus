@@ -1,0 +1,32 @@
+---
+// A number line with labelled marks, e.g. how many days a habit took.
+// <Range max={260} unit="days" caption="…" cite={2}
+//   marks={[{ v: 18, label: 'fastest' }, { v: 66, label: 'average', main: true }, { v: 21, label: 'the myth', myth: true, top: true }]} />
+// Only plot numbers that are in the source. `span` shades the range between the smallest and largest non-myth marks.
+import Cite from './Cite.astro';
+
+interface Mark { v: number; label: string; show?: string; main?: boolean; myth?: boolean; top?: boolean }
+interface Props { max: number; unit: string; marks: Mark[]; caption: string; cite?: number; span?: boolean }
+const { max, unit, marks, caption, cite, span = true } = Astro.props;
+
+const pct = (v: number) => Math.min(100, Math.max(0, (v / max) * 100));
+const real = marks.filter((m) => !m.myth).map((m) => m.v);
+const lo = Math.min(...real), hi = Math.max(...real);
+const hasBot = marks.some((m) => !m.top);
+const edge = (v: number) => (pct(v) < 12 ? 'l' : pct(v) > 88 ? 'r' : '');
+const aria = `${caption} ` + marks.map((m) => `${m.label}: ${m.show ?? `${m.v} ${unit}`}`).join(', ') + '.';
+---
+<figure class="fig rg" role="img" aria-label={aria}>
+  <div class:list={['rg-plot', !hasBot && 'nobot']}>
+    <div class="rg-track" aria-hidden="true">
+      {span && <div class="rg-span" style={`left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%`}></div>}
+    </div>
+    {marks.map((m) => (
+      <div class:list={['rg-m', m.main && 'main', m.myth && 'myth', m.top ? 'top' : 'bot', edge(m.v)]} style={`--x:${pct(m.v)}%`} aria-hidden="true">
+        <i></i>
+        <span>{m.show ? <b>{m.show}</b> : <Fragment><b>{m.v}</b> {unit}</Fragment>}<br />{m.label}</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>{caption}{cite && <Cite n={cite} />}</figcaption>
+</figure>

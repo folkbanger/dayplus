@@ -20,6 +20,12 @@ Satu artikel = satu file di folder `src/content/blog/`. Isi artikel dalam bahasa
    - `<Stats items={[['66', 'days, on average'], ['18', 'days, fastest'], ['254', 'days, slowest']]} />`: tiga angka besar.
    - `<DayPlusBox />`: kotak "Try Day+ free for 3 days". **Tepat satu per artikel**, kira-kira di tengah.
    - `<Cite n={1} />`: angka kecil yang menunjuk ke sumber nomor 1. Taruh di akhir kalimat.
+   - **Visual (1–2 per artikel, hanya angka yang ada di sumber):**
+     - `<Versus a={{ tag: 'The myth', value: '21 days', note: '…' }} b={{ tag: 'The study', value: '66 days', note: '…' }} cite={1} />`: dua kartu "anggapan vs hasil studi".
+     - `<Range max={260} unit="days" caption="…" cite={1} marks={[{ v: 18, label: 'fastest' }, { v: 66, label: 'average', main: true, top: true }]} />`: garis angka. Untuk jam, pakai `show: '9:32 p.m.'`.
+     - `<Bars items={[['Label', 45], ['Label', 8]]} caption="…" cite={1} />`: batang persentase.
+     - `<Cards title="…" items={[['Judul', 'Satu kalimat'], …]} cite={1} />`: kartu kecil dalam grid.
+     - `<IfThen items={[['I finish my coffee', 'I plan my day']]} />`: contoh rencana "if, then".
    - Daftar sumber dan catatan "not medical advice" muncul otomatis di akhir artikel.
 5. **Lihat dulu (preview).** Minta Claude Code: "tampilkan preview artikel baru". Artikel draft dan artikel terjadwal juga terlihat di preview, dengan tanda "Draft" atau "Scheduled".
 6. **Tayangkan.** Bilang ke Claude Code: **"publish"**. Itu artinya izin untuk push file artikel itu saja. Kalau ada file lain yang ikut berubah, Claude Code akan menunjukkan daftarnya dan bertanya dulu.

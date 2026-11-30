@@ -1,5 +1,5 @@
-// RSS feed of the newest 50 published articles.
-import { getPosts, postUrl } from '../../lib/posts';
+// RSS feed of the newest 50 published articles, each with its cover image (media:content).
+import { getPosts, postUrl, publishAt } from '../../lib/posts';
 import { SITE_URL } from '../../config';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c] as string);
@@ -14,11 +14,12 @@ export async function GET() {
       <guid isPermaLink="true">${abs(postUrl(p))}</guid>
       <description>${esc(p.data.description)}</description>
       <category>${esc(p.data.topic)}</category>
-      <pubDate>${p.data.date.toUTCString()}</pubDate>
+      <pubDate>${publishAt(p.data.date).toUTCString()}</pubDate>
+      <media:content url="${abs(`/og/blog/${p.id}.png`)}" medium="image" type="image/png" width="1200" height="630" />
     </item>`)
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Day+ Blog</title>
     <link>${abs('/blog/')}</link>

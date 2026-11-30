@@ -9,6 +9,11 @@ import InShort from '../../components/blog/InShort.astro';
 import Stats from '../../components/blog/Stats.astro';
 import DayPlusBox from '../../components/blog/DayPlusBox.astro';
 import Cite from '../../components/blog/Cite.astro';
+import Range from '../../components/blog/Range.astro';
+import Versus from '../../components/blog/Versus.astro';
+import Bars from '../../components/blog/Bars.astro';
+import Cards from '../../components/blog/Cards.astro';
+import IfThen from '../../components/blog/IfThen.astro';
 import { getPosts, related, card, fmtDate, minutesToRead, topicUrl, isScheduled, type Entry } from '../../lib/posts';
 import { blogPosting, breadcrumbs, isoTime } from '../../lib/schema';
 import '../../styles/tokens.css';
@@ -65,7 +70,7 @@ const flag = d.draft ? 'Draft' : isScheduled(post) ? 'Scheduled' : '';
   )}
 
   <article class="body">
-    <Content components={{ InShort, Stats, DayPlusBox, Cite }} />
+    <Content components={{ InShort, Stats, DayPlusBox, Cite, Range, Versus, Bars, Cards, IfThen }} />
     {d.sources.length > 0 && (
       <Fragment>
         <h2 id="sources">Sources</h2>

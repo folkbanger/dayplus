@@ -1,0 +1,17 @@
+---
+// Horizontal percentage bars. Only numbers that are in the source.
+// <Bars items={[['Programs that raised gym visits', 45], ['Effects still there after 4 weeks', 8]]} caption="…" cite={1} />
+import Cite from './Cite.astro';
+
+interface Props { items: [string, number][]; caption?: string; cite?: number }
+const { items, caption, cite } = Astro.props;
+---
+<figure class="fig bars">
+  {items.map(([label, v], i) => (
+    <div class:list={['bar', i === 0 && 'main']}>
+      <div class="bar-top"><span>{label}</span><b>{v}%</b></div>
+      <div class="bar-track" aria-hidden="true"><i style={`width:${Math.max(1, Math.min(100, v))}%`}></i></div>
+    </div>
+  ))}
+  {caption && <figcaption>{caption}{cite && <Cite n={cite} />}</figcaption>}
+</figure>
