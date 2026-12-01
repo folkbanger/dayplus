@@ -1,15 +1,15 @@
 # Builds the site and publishes it to GitHub Pages.
-# Runs on every push to main, by hand, and several times each US morning so a scheduled article
-# appears soon after 8:00 a.m. New York time on its date (src/lib/posts.ts decides what is live).
+# Runs on every push to main, by hand, and every hour so a scheduled article appears soon after
+# 8:00 a.m. New York time on its date (src/lib/posts.ts decides what is live).
 name: Deploy
 
 on:
   push:
     branches: [main]
   schedule:
-    # 12:07 UTC = 8:07 a.m. New York in summer time; 13:07 UTC = 8:07 a.m. in winter.
-    # Odd minutes and backups because GitHub often delays runs set on the hour.
-    - cron: '7,37 12-15 * * *'
+    # Every hour at :17. GitHub often delays or skips scheduled runs, so we try 24 times a day;
+    # src/lib/posts.ts only lets an article go live after 8:00 a.m. New York time on its date.
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
