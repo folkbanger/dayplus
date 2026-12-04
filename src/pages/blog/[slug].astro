@@ -41,7 +41,8 @@ const ogImage = `/og/blog/${post.id}.png`;
 const flag = d.draft ? 'Draft' : isScheduled(post) ? 'Scheduled' : '';
 ---
 <Base
-  title={`${d.title} | Day+ Blog`}
+  title={d.seoTitle ? (d.seoTitle.length <= 52 ? `${d.seoTitle} | Day+` : d.seoTitle) : `${d.title} | Day+ Blog`}
+  ogTitle={d.title}
   description={d.description}
   type="article"
   image={ogImage}

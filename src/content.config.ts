@@ -10,6 +10,9 @@ const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/[^_]*.{md,mdx}' }),
   schema: z.object({
     title: z.string().min(10).max(90),
+    // The title Google shows in search results: built from words people actually search for. The hook title above
+    // stays on the page, in shares and in lists.
+    seoTitle: z.string().min(10).max(60).optional(),
     description: z.string().min(20).max(170),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

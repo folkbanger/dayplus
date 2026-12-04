@@ -3,6 +3,8 @@ import { APP_STORE_ID, SITE_URL } from '../config';
 
 interface Props {
   title: string;
+  /** Title for link previews (og:title); defaults to title. */
+  ogTitle?: string;
   description: string;
   loader?: boolean;
   /** Share image path (from /og/...). Defaults to the home image. */
@@ -20,7 +22,7 @@ interface Props {
   modifiedTime?: string;
 }
 const {
-  title, description, loader = false, image = '/og/home.png', imageAlt = 'Day+, a habit tracker for iPhone',
+  title, ogTitle, description, loader = false, image = '/og/home.png', imageAlt = 'Day+, a habit tracker for iPhone',
   type = 'website', jsonld = [], noindex = false, themeLight = '#E3EFF0', rss = false, publishedTime, modifiedTime,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
@@ -49,7 +51,7 @@ const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 {APP_STORE_ID && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
 <meta property="og:site_name" content="Day+" />
 <meta property="og:type" content={type} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={ogTitle ?? title} />
 <meta property="og:description" content={description} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={img} />

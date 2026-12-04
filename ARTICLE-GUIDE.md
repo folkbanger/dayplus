@@ -7,7 +7,8 @@ Satu artikel = satu file di folder `src/content/blog/`. Isi artikel dalam bahasa
 1. **Salin file contoh.** Salin `src/content/blog/_template.mdx`, lalu beri nama baru dengan huruf kecil dan tanda hubung, misalnya `why-streaks-help.mdx`.
    Nama file menjadi alamat artikel: `dayplus.app/blog/why-streaks-help/`. Jangan ganti nama file setelah artikel tayang, karena alamatnya ikut berubah.
 2. **Isi bagian atas file (di antara dua garis `---`):**
-   - `title`: judul, sebaiknya berupa pertanyaan yang biasa diketik orang di Google.
+   - `title`: judul hook yang tampil di halaman, di daftar artikel dan saat link dibagikan.
+   - `seoTitle`: judul yang tampil di hasil pencarian Google (maks. 60 huruf). Pakai kata yang benar-benar diketik orang (cek saran pencarian Google), mis. "Is 6 Hours of Sleep Enough? What Science Says". Harus jujur sesuai isi artikel.
    - `description`: satu kalimat (20–170 huruf) tentang apa yang akan dipelajari pembaca.
    - `date`: tanggal artikel muncul, contoh `2026-12-01`. Artikel tayang jam **8.00 pagi waktu New York** pada tanggal itu (sekitar 20.00 WIB saat musim dingin Amerika, November–Maret; sekitar 19.00 WIB saat musim panas). Sebelum jam itu artikel disembunyikan, lalu muncul sendiri lewat rebuild otomatis (bisa terlambat beberapa menit).
    - `topic`: pilih satu dari `Science`, `Books`, `Habits`, `Routines`, `Focus`, `Sleep`, `Motivation`. Gambar sampul dibuat otomatis dari topik ini.
