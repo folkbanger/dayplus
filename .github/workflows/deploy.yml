@@ -10,6 +10,9 @@ on:
     # Every hour at :17. GitHub often delays or skips scheduled runs, so we try 24 times a day;
     # src/lib/posts.ts only lets an article go live after 8:00 a.m. New York time on its date.
     - cron: '17 * * * *'
+    # Extra tries right after the 8:00 a.m. New York release (13:00 UTC in winter, 12:00 UTC in summer):
+    # in practice the hourly run fired only about once a day, so a new article could wait until the next day.
+    - cron: '5,35 12-14 * * *'
   workflow_dispatch:
 
 permissions:
