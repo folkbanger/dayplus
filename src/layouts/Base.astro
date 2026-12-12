@@ -20,12 +20,14 @@ interface Props {
   rss?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
+  /** Path Google should treat as the real page (tracking copies like /ig/ point to /). */
+  canonicalPath?: string;
 }
 const {
   title, ogTitle, description, loader = false, image = '/og/home.png', imageAlt = 'Day+, a habit tracker for iPhone',
-  type = 'website', jsonld = [], noindex = false, themeLight = '#E3EFF0', rss = false, publishedTime, modifiedTime,
+  type = 'website', jsonld = [], noindex = false, themeLight = '#E3EFF0', rss = false, publishedTime, modifiedTime, canonicalPath,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE_URL).href;
 const img = new URL(image, SITE_URL).href;
 // JSON-LD is data, not code: escape "<" so it can never close the script tag.
 const ld = jsonld.map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));

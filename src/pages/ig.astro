@@ -1,0 +1,8 @@
+---
+// dayplus.app/ig/: the link in the Instagram bio. The same page as the home page, so visits from
+// Instagram show up as their own path (/ig/) in Cloudflare Web Analytics, which ignores ?utm tags and
+// rarely gets a referrer from Instagram's in-app browser. Its canonical is / (set in index.astro),
+// and it is left out of the sitemap.
+import Home from './index.astro';
+---
+<Home />
