@@ -1,0 +1,8 @@
+---
+// dayplus.app/fb/: the link on Facebook (channel / page). The same page as the home page, so visits from
+// Facebook show up as their own path (/fb/) in Cloudflare Web Analytics, which ignores ?utm tags and
+// rarely gets a referrer from in-app browsers. Its canonical is / (set in index.astro),
+// and it is left out of the sitemap.
+import Home from './index.astro';
+---
+<Home />
