@@ -1,14 +1,15 @@
 ---
 import Legal from '../layouts/Legal.astro';
 ---
-<Legal title="Privacy Policy · Day+" description="How Day+ handles your data: it stays on your iPhone." heading="Privacy Policy" effective="December 12, 2026">
-  <p class="dek">Day+ is a habit tracker that keeps your days on your iPhone. There is no account, no sign-in, no ads, no analytics and no tracking. We never see your habits.</p>
+<Legal title="Privacy Policy · Day+" description="How Day+ handles your data: it stays on your iPhone." heading="Privacy Policy" effective="December 21, 2026">
+  <p class="dek">Day+ is a habit tracker that keeps your days on your iPhone. There is no account, no sign-in, no ads and no tracking. The app sends anonymous usage data to help us improve it, never your habits. We never see your habits.</p>
 
   <div class="lcard">
     <p><strong>The short version</strong></p>
     <ul>
       <li>Everything you enter stays in the app on your phone.</li>
       <li>We don't collect, sell or share your personal data.</li>
+      <li>The app sends anonymous usage data, such as which screens are opened. Never your name, habits or notes.</li>
       <li>Payments are handled by Apple. We never see your card.</li>
       <li>If you write to us, we only use your email to answer.</li>
     </ul>
@@ -56,24 +57,33 @@ import Legal from '../layouts/Legal.astro';
   <p>Subscriptions and the lifetime purchase are paid through your Apple ID and processed by Apple. We never receive your name, card or payment details from Apple.</p>
   <p>To check which plan you have and to restore purchases, Day+ uses <strong>RevenueCat</strong>, a service that manages in-app purchases. RevenueCat receives an anonymous app user ID, your purchase and subscription history from Apple, and basic device and app information (such as the iOS and app version and your App Store country). It does not receive your habits. See <a href="https://www.revenuecat.com/privacy/">RevenueCat's privacy policy</a>.</p>
 
+  <h2>Anonymous usage data</h2>
+  <p>To see which screens people use and where the app is confusing, Day+ sends anonymous usage events to <strong>PostHog</strong>, an analytics service, on its EU Cloud (servers in the EU). An event says things like "onboarding page 4 opened", "plans page seen", "3 free days started" or "a habit was checked off" (only whether it is a counted habit or a habit to quit). Each event also carries the app version, the iOS version, the iPhone model and a random ID created on your phone, so we can see if people come back.</p>
+  <ul>
+    <li>It never includes your name, your habits' names, notes, Apple Health data or anything you type.</li>
+    <li>It is not linked to you, your Apple ID or other apps, and it is not used for ads or tracking.</li>
+    <li>Your IP address is discarded and no location is stored.</li>
+  </ul>
+  <p>See <a href="https://posthog.com/privacy">PostHog's privacy policy</a>.</p>
+
   <h2>Crash reports</h2>
-  <p>Day+ has no analytics or crash-reporting tools of its own. If you've chosen in iPhone Settings › Privacy &amp; Security › Analytics &amp; Improvements to share with app developers, Apple may send us anonymous crash reports and usage statistics. You control this in iPhone Settings.</p>
+  <p>Day+ has no crash-reporting tools of its own. If you've chosen in iPhone Settings › Privacy &amp; Security › Analytics &amp; Improvements to share with app developers, Apple may send us anonymous crash reports and usage statistics. You control this in iPhone Settings.</p>
 
   <h2>When you contact us</h2>
   <p>If you use <em>Help &amp; feedback</em>, Day+ opens your Mail app with our address and the app and iOS version filled in. We receive what you choose to send, including your email address, and use it only to reply to you. We don't add you to any mailing list.</p>
 
   <h2>This website</h2>
-  <p>The Day+ app has no analytics, but this website (dayplus.app) counts visits with Cloudflare Web Analytics. It uses no cookies, builds no profile of you and doesn't follow you to other sites. We only see totals, such as how many people opened a page, which site they came from, and their country, browser and type of device.</p>
+  <p>This website (dayplus.app) counts visits with Cloudflare Web Analytics. It uses no cookies, builds no profile of you and doesn't follow you to other sites. We only see totals, such as how many people opened a page, which site they came from, and their country, browser and type of device.</p>
   <p>The website is delivered through Cloudflare, a network that serves web pages. Like any web server, it processes your IP address to send you the pages. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. The website has no ads and no sign-in, and nothing you do on it is linked to the app.</p>
 
   <h2>Deleting your data</h2>
-  <p>Go to Settings › Data &amp; privacy › <em>Delete all data</em> to erase everything in the app, or delete the app from your phone. Backup files you exported are yours to delete. Because we don't hold your data, there is nothing on our side to delete; if you've emailed us, ask and we'll delete those emails.</p>
+  <p>Go to Settings › Data &amp; privacy › <em>Delete all data</em> to erase everything in the app, or delete the app from your phone. Backup files you exported are yours to delete. Because we don't hold your data, there is nothing on our side to delete. Usage events are anonymous, so we can't tell which ones are yours. If you've emailed us, ask and we'll delete those emails.</p>
 
   <h2>Children</h2>
   <p>Day+ is not directed at children under 13, and we don't knowingly collect personal data from anyone.</p>
 
   <h2>Your rights</h2>
-  <p>Wherever you live, including under Indonesia's Personal Data Protection Law (UU PDP) or the GDPR, you can ask us what we hold about you, or ask us to correct or delete it. In practice, the only personal data we may hold is an email you sent us. Write to <a href="mailto:support@dayplus.app">support@dayplus.app</a>.</p>
+  <p>Wherever you live, including under Indonesia's Personal Data Protection Law (UU PDP) or the GDPR, you can ask us what we hold about you, or ask us to correct or delete it. In practice, the only personal data we may hold is an email you sent us; anonymous usage data can't be traced back to you. Write to <a href="mailto:support@dayplus.app">support@dayplus.app</a>.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, we'll update this page and the date at the top. If a change is important, we'll also mention it in the app.</p>
