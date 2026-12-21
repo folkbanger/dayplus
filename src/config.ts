@@ -1,7 +1,7 @@
 // Site-wide settings. Change these in one place.
 
 /** App Store link (live since 2026-11-30). Empty = the badge shows "Coming soon" and is not a link. */
-export const APP_STORE_URL = 'https://apps.apple.com/app/day-habit-tracker/id6836156304';
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6836156304?pt=129658667&ct=website&mt=8';
 
 /** Seasonal pill on the home hero. Set `show: false` after February 2027. */
 export const SEASONAL_PILL = {
