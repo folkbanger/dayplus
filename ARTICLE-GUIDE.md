@@ -49,7 +49,7 @@ Tips: kamu bisa menulis beberapa artikel sekaligus untuk seminggu, masing-masing
 - **Studi harus asli dan sumbernya lengkap:** nama penulis, tahun, judul, jurnal, volume, halaman, dan link DOI kalau ada. Setiap angka di artikel harus ada di sumbernya. Kalau tidak yakin, jangan ditulis.
 - **Buku dirangkum dengan kata-kata kita sendiri.** Jangan menyalin kalimat dari buku. Kutipan pendek (di bawah 15 kata) boleh, kalau perlu sekali, dengan tanda kutip dan nama penulisnya.
 - **Jangan pakai sampul buku asli, foto stok, atau gambar dari internet.** Gambar sampul dibuat otomatis dari topik.
-- **Jangan menulis "best", "#1", "most popular"** atau klaim sejenis.
+- Kata "best" dan "#1" boleh dipakai (keputusan Thony, 24 Des 2026). Tetap jangan mengarang angka atau fakta, termasuk tentang aplikasi lain.
 - **Jangan mengarang angka** (misalnya "40% more productive") dan jangan membuat klaim yang tidak bisa dibuktikan.
 - **Jangan menulis jumlah pengguna, rating, review, testimoni, atau penghargaan.**
 - **Bukan nasihat medis.** Tulis "research suggests", bukan "this will cure". Catatan "not medical advice" muncul otomatis.
