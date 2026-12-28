@@ -43,6 +43,7 @@ Tips: kamu bisa menulis beberapa artikel sekaligus untuk seminggu, masing-masing
 - **Contoh konkret** dari hidup sehari-hari di setiap bagian (kopi pagi, minggu ujian, scrolling sebelum tidur).
 - **Satu kejutan per bagian**: fakta dari studi yang membuat pembaca berpikir "oh, ternyata begitu".
 - **Tutup dengan langkah yang bisa langsung dicoba hari ini**, bukan ringkasan ulang.
+- **Judul artikel perbandingan (Thony, 29 Des 2026): pola judul seperti pattrn.io/blog**, misalnya "The 5 Best Habit Tracker Widgets for iPhone (2027)", "The 5 Best HabitKit Alternatives (2027)", "Streaks vs Habitify vs Dayplus (2027)". Hanya judulnya yang meniru pola itu. Isi, panjang dan jumlah kalimat tetap gaya kita, visual hanya komponen kita sendiri (tabel, InShort, Cards, dll.), tanpa foto atau screenshot, dan tanpa nama penulis.
 
 ## Aturan isi (wajib)
 

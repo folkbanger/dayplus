@@ -1,0 +1,30 @@
+---
+// Day+ widget images on a dark panel (rendered from the real widget code with sample data).
+// <Widgets items={[['today-small', 'Today', 'Your percent, your streak and what is done.'], …]} note="…" />
+// Optional 4th item value: a small badge, e.g. 'Next update'.
+import { Picture } from 'astro:assets';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/widgets/*.png', { eager: true });
+const img = (k: string) => {
+  const f = files[`../../assets/widgets/${k}.png`];
+  if (!f) throw new Error(`Widgets: no image "${k}"`);
+  return f.default;
+};
+
+interface Props { items: [string, string, string, string?][]; title?: string; note?: string }
+const { items, title, note } = Astro.props;
+const kind = (k: string) => (k.startsWith('lock-') ? 'lock' : k.includes('-large') ? 'large' : k.includes('-medium') ? 'medium' : 'small');
+---
+<figure class="fig widgets">
+  {title && <figcaption class="cards-h">{title}</figcaption>}
+  <div class="widgets-grid">
+    {items.map(([k, name, text, badge]) => (
+      <div class={`wd wd-${kind(k)}`}>
+        <div class="wd-img"><Picture src={img(k)} widths={[360, 720]} sizes="(min-width: 700px) 360px, 90vw" formats={['avif', 'webp']} fallbackFormat="png" alt={`${name} widget: ${text}`} loading="lazy" /></div>
+        <b>{name}{badge && <em class="wd-badge">{badge}</em>}</b>
+        <span>{text}</span>
+      </div>
+    ))}
+  </div>
+  {note && <p class="wd-note">{note}</p>}
+</figure>

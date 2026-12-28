@@ -316,3 +316,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:16px;color:va
 }
 .tag .flag,.tag+.flag{margin-left:8px}
 .body .back{text-decoration:none}
+/* <Widgets>: Day+ widget renders. Always on a dark panel: Lock Screen widgets are white on transparent. */
+.widgets{background:#0F1214;box-shadow:inset 0 0 0 1px #1C2023;color:#F4F5F7}
+.widgets .cards-h{color:#4FD1DB}
+.widgets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px}
+.wd{display:flex;flex-direction:column;gap:4px}
+.wd-small,.wd-lock{grid-column:span 2}
+.wd-medium,.wd-large{grid-column:span 4}
+.wd-img{display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.wd-img img{display:block;width:100%;height:auto}
+.wd-small .wd-img img{max-width:180px}
+.wd-medium .wd-img img{max-width:380px}
+.wd-large .wd-img img{max-width:380px}
+.wd-lock .wd-img{min-height:96px;border-radius:12px;background:linear-gradient(160deg,#1d3a40,#0d1416)}
+.wd-lock .wd-img img{width:auto;max-width:85%;max-height:72px}
+.wd b{font-size:15px;line-height:20px;font-weight:600}
+.wd span{font-size:13px;line-height:18px;color:#9BA1A8}
+.wd-badge{margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(79,209,219,.16);color:#4FD1DB;font-size:11px;font-style:normal;font-weight:600;vertical-align:2px}
+.wd-note{margin:16px 0 0!important;font-size:12px!important;line-height:17px!important;color:#7C858C!important}
