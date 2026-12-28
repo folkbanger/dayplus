@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import { APP_STORE_URL, BLOG_STRIP_MIN, OWNER, YEAR } from '../config';
 import { getPosts, card } from '../lib/posts';
+import { appStoreLink, ctForPath } from '../lib/campaign';
 import { organization, website, mobileApp, faqPage } from '../lib/schema';
 import '../styles/tokens.css';
 import '../styles/home.css';
@@ -32,7 +33,7 @@ const langs = 'Arabic, Danish, Dutch, English, Finnish, French, German, Hindi, I
 const posts = await getPosts();
 const latest = posts.length >= BLOG_STRIP_MIN ? posts.slice(0, 3).map(card) : [];
 const hasBlog = posts.length > 0;
-const getUrl = APP_STORE_URL || '#get';
+const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')) : '#get';
 ---
 <Base
   canonicalPath="/"
@@ -59,7 +60,7 @@ const getUrl = APP_STORE_URL || '#get';
   <div class="rule" aria-hidden="true"></div>
   <p class="lead">A simple, clean habit tracker. Check off habits in one tap, do a mini version on busy days, and take a sick day or a break without losing your streak.</p>
   <div class="cta">
-    <AppStoreBadge />
+    <AppStoreBadge place="hero" />
     <span class="small">Free for 3 days. No card.</span>
   </div>
   <div class="hero-phone">
@@ -109,7 +110,7 @@ const getUrl = APP_STORE_URL || '#get';
       <h2 class="h2" id="world-h">174 countries.<br />19 languages.</h2>
       <p class="p">On the App Store, free to download. No account, and your habits stay on your iPhone.</p>
       <p class="langs">{langs}</p>
-      <div class="cta"><AppStoreBadge /><span class="pill">Coming soon to Android</span></div>
+      <div class="cta"><AppStoreBadge place="world" /><span class="pill">Coming soon to Android</span></div>
     </div>
   </div>
 </section>
@@ -162,7 +163,7 @@ const getUrl = APP_STORE_URL || '#get';
 
 <section class="end" id="get" aria-labelledby="get-h">
   <h2 id="get-h"><span class="dim">Start small.</span><br />Start today.</h2>
-  <div class="cta"><AppStoreBadge /></div>
+  <div class="cta"><AppStoreBadge place="footer" /></div>
   <p class="small">Free for 3 days. For iPhone.</p>
   <nav aria-label="Footer">{hasBlog && <a href="/blog/">Blog</a>}<a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/support/">Support</a></nav>
   <p class="copy">© {YEAR} {OWNER}</p>

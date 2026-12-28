@@ -3,9 +3,13 @@
 // Until APP_STORE_URL is set, it is shown dimmed with a "Coming soon" label and is not a link.
 import badge from '../assets/badges/app-store-black.svg?url';
 import { APP_STORE_URL } from '../config';
+import { appStoreLink, ctForPath } from '../lib/campaign';
+interface Props { /** Which button on the page (home: hero, world, footer). */ place?: string }
+const { place } = Astro.props;
+const href = appStoreLink(ctForPath(Astro.url.pathname, place));
 ---
 {APP_STORE_URL ? (
-  <a class="badge" href={APP_STORE_URL}><img src={badge} width="156" height="52" alt="Download on the App Store" /></a>
+  <a class="badge" href={href}><img src={badge} width="156" height="52" alt="Download on the App Store" /></a>
 ) : (
   <span class="badge soon"><img src={badge} width="156" height="52" alt="Download on the App Store (coming soon)" /><span>Coming soon</span></span>
 )}
