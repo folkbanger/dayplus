@@ -26,19 +26,25 @@ const faq = [
   ['What happens after the 3 free days?', 'Nothing is charged automatically. Today stays free, with every habit you want. Stats, plans and recaps need Day+ Pro.'],
   ['Will a missed day break my streak?', 'One missed day won’t undo a habit. Sick days and vacation days don’t break your streak.'],
   ['How do I cancel?', 'Manage or cancel any time in your Apple ID settings. Lifetime is one payment, no subscription.'],
+  ['Is Day+ a free habit tracker app?', 'Yes. Day+ (Dayplus) is free to download, and Today stays free for good: every habit you want, mini versions, reminders, widgets, the Lock Screen and sick days. Day+ Pro adds Stats, weekly plans and recaps. You can try Pro free for 3 days, with no card.'],
+  ['Does Day+ have a habit tracker widget for iPhone?', 'Yes, and the widgets are free. On the Home Screen, Day+ (Dayplus) shows Today, Next up, Left today and This week, and you can check off a habit right from the widget. On the Lock Screen, widgets show today’s percent and your streak, and a reminder lets you answer Done.'],
+  ['What is the best habit tracker app for iPhone?', 'We make Day+, so weigh this accordingly. In our view, Day+ (Dayplus) is the best pick if you want a simple habit tracker that is free to start, with mini versions and rest days that keep your streak. If you want Apple Watch and Mac, Streaks is the better fit.', '/blog/best-habit-tracker-app-iphone/', 'Compare the best habit tracker apps for iPhone'],
 ];
 const langs = 'Arabic, Danish, Dutch, English, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil), Russian, Spanish, Swedish and Turkish.';
 
 // Blog strip: the 3 newest real articles. Hidden until there are at least BLOG_STRIP_MIN.
 const posts = await getPosts();
-const latest = posts.length >= BLOG_STRIP_MIN ? posts.slice(0, 3).map(card) : [];
+// Comparison articles first (riset, 2 Jan 2027). Picked from live posts, so a missing one is skipped, not linked.
+const PICKS = ['best-habit-tracker-app-iphone', 'habit-tracker-apps-price-compared', 'streaks-vs-habitify-vs-dayplus'];
+const picked = PICKS.map((slug) => posts.find((p) => p.id === slug)).filter((p) => p !== undefined);
+const latest = posts.length >= BLOG_STRIP_MIN ? (picked.length === 3 ? picked : posts.slice(0, 3)).map(card) : [];
 const hasBlog = posts.length > 0;
 const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')) : '#get';
 ---
 <Base
   canonicalPath="/"
-  title="Day+: Habit Tracker for iPhone"
-  description="Day+ is a simple daily habit tracker. Check off habits in one tap, do a mini version on busy days, and take a sick day or a break without losing your streak. Free for 3 days."
+  title="Habit Tracker App for iPhone | Day+ (Dayplus)"
+  description="Day+ (Dayplus) is a simple daily habit tracker app for iPhone. Check off in one tap or from a widget. Rest days keep your streak. Free to start, no account."
   themeLight="#07090A"
   jsonld={[website(), organization(), mobileApp(), faqPage(faq)]}
 >
@@ -56,7 +62,7 @@ const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')
 
 <main id="main">
 <section class="hero">
-  <h1><span class="dim">Daily habit tracker</span><br /><span>Tap. Track. Grow.</span></h1>
+  <h1><span class="kw">Habit tracker app for iPhone</span>{' '}<br /><span>Tap. Track. Grow.</span></h1>
   <div class="rule" aria-hidden="true"></div>
   <p class="lead">A simple, clean habit tracker. Check off habits in one tap, do a mini version on busy days, and take a sick day or a break without losing your streak.</p>
   <div class="cta">
@@ -77,7 +83,7 @@ const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')
   <div class="feat">
     <div class="txt">
       <p class="tag">• Check off</p>
-      <h3>Add habits.<br />Check them off.</h3>
+      <h3>Check off habits<br />in one tap</h3>
       <p>Add as many habits as you want. Tap once to check one off, in the app, on a widget or on the Lock Screen. Short on time? The mini version still counts.</p>
     </div>
     <div class="pic"><Picture src={checkOff} widths={[520, 1040]} sizes="(min-width: 861px) 520px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" alt="Two hands holding an iPhone showing the Day+ Today screen, with Walk, Workout and No sugar checked off" loading="lazy" /></div>
@@ -86,7 +92,7 @@ const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')
   <div class="feat">
     <div class="txt">
       <p class="tag">• Progress</p>
-      <h3>See your<br />progress</h3>
+      <h3>See your progress<br />by week, month, year</h3>
       <p>See your week, month and year at a glance, with a recap at the end of each week.</p>
     </div>
     <div class="pic"><video src={progressVideo} poster={progressPoster} width="1200" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="A hand holding an iPhone with Day+ Stats switching from week to month to year"></video></div>
@@ -95,7 +101,7 @@ const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')
   <div class="feat">
     <div class="txt">
       <p class="tag">• Rest days</p>
-      <h3>Rest without losing<br />your streak</h3>
+      <h3>Rest days that don’t<br />break your streak</h3>
       <p>Sick or on vacation? Mark it as a sick day or take a break. Your streak waits, and nothing is lost.</p>
     </div>
     <div class="pic"><Picture src={restDays} widths={[520, 1040]} sizes="(min-width: 861px) 520px, 100vw" formats={['avif', 'webp']} fallbackFormat="jpg" alt="A hand holding an iPhone showing Day+ on a break: streaks are paused, so nothing is lost" loading="lazy" /></div>
@@ -138,10 +144,10 @@ const getUrl = APP_STORE_URL ? appStoreLink(ctForPath(Astro.url.pathname, 'nav')
 <section class="faq" aria-labelledby="faq-h">
   <h2 class="h2 center" id="faq-h">Questions, answered</h2>
   <div class="list">
-    {faq.map(([q, a]) => (
+    {faq.map(([q, a, link, label]) => (
       <details>
         <summary><h3>{q}</h3><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="#9BA1A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg></summary>
-        <p>{a}</p>
+        <p>{a}{link && <> <a href={link}>{label} →</a></>}</p>
       </details>
     ))}
   </div>
